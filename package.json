@@ -4,9 +4,9 @@
     "scripts": {
         "ng": "ng",
         "dev": "ng serve --port 4300",
-        "local": "node -r dotenv/config set-env-local.js && ng serve --port 4300",
-        "start": "node set-env.js && ng serve --port 4300",
-        "build": "node set-env.js && ng build",
+        "local": "node -r dotenv/config set-env-local.js && ng serve --port 5200",
+        "start": "node -r dotenv/config set-env.js && ng serve",
+        "build": "node -r dotenv/config set-env.js && ng build",
         "build-local": "node set-env-local.js && ng build --configuration development",
         "watch": "ng build --watch --configuration development",
         "android:sync": "npm run build-local && npx cap sync android",
