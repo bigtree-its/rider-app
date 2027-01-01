@@ -20,6 +20,10 @@ html, body {
     font-family: "Avenir Next", "Segoe UI", sans-serif;
 }
 
+body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
 button, input, select {
     font: inherit;
 }

@@ -51,3 +51,14 @@ src/environments/environment.development.ts
 src/environments/environment.ts
 package-lock.json
 .env*.local
+
+# Capacitor / Android
+/android/app/build
+/android/build
+/android/.gradle
+/android/captures
+/android/local.properties
+/android/app/src/main/assets/public
+/android/app/src/main/assets/capacitor.config.json
+/android/app/src/main/assets/capacitor.plugins.json
+/android/app/src/main/res/xml/config.xml

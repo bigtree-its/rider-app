@@ -8,7 +8,11 @@
         "start": "node -r dotenv/config set-env.js && ng serve --port 4300",
         "build": "node -r dotenv/config set-env.js && ng build",
         "build-local": "node set-env-local.js && ng build --configuration development",
-        "watch": "ng build --watch --configuration development"
+        "watch": "ng build --watch --configuration development",
+        "android:sync": "npm run build-local && npx cap sync android",
+        "android:open": "npm run android:sync && npx cap open android",
+        "android:apk": "npm run android:sync && zsh scripts/android-gradle.sh assembleDebug",
+        "android:reverse": "adb reverse tcp:8082 tcp:8082 && adb reverse tcp:8083 tcp:8083"
     },
     "private": true,
     "dependencies": {
@@ -18,6 +22,8 @@
         "@angular/forms": "^20.2.4",
         "@angular/platform-browser": "^20.2.4",
         "@angular/router": "^20.2.4",
+        "@capacitor/android": "^8.7.2",
+        "@capacitor/core": "^8.7.2",
         "dotenv": "^16.6.1",
         "rxjs": "~7.8.0",
         "tslib": "^2.3.0",
@@ -27,6 +33,7 @@
         "@angular/build": "^20.2.2",
         "@angular/cli": "^20.2.2",
         "@angular/compiler-cli": "^20.2.4",
+        "@capacitor/cli": "^8.7.2",
         "typescript": "~5.9.2"
     }
 }

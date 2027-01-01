@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RIDIO Rider</string>
+    <string name="title_activity_main">RIDIO Rider</string>
+    <string name="package_name">uk.co.ridio.rider</string>
+    <string name="custom_url_scheme">uk.co.ridio.rider</string>
+</resources>
