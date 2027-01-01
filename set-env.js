@@ -8,6 +8,17 @@ if (!onVercel) {
     require('dotenv').config({ path: 'src/.env' });
 }
 
+function readEnv(key) {
+    let value = String(process.env[key] || '').trim();
+    if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+    ) {
+        value = value.slice(1, -1).trim();
+    }
+    return value;
+}
+
 const required = [
     'SiteGateUrl',
     'RidersUrl',
@@ -15,7 +26,8 @@ const required = [
     'RiderJobsUrl',
     'KitchenOrdersUrl'
 ];
-const missing = required.filter((key) => !String(process.env[key] || '').trim());
+const values = Object.fromEntries(required.map((key) => [key, readEnv(key)]));
+const missing = required.filter((key) => !values[key]);
 if (missing.length) {
     console.error(`Missing environment values: ${missing.join(', ')}`);
     process.exit(1);
@@ -24,11 +36,11 @@ if (missing.length) {
 console.log('Setting up environment file');
 const envFile = `export const environment = {
     production: true,
-    SiteGateUrl: '${process.env['SiteGateUrl']}',
-    RidersUrl: '${process.env['RidersUrl']}',
-    RiderLocationsUrl: '${process.env['RiderLocationsUrl']}',
-    RiderJobsUrl: '${process.env['RiderJobsUrl']}',
-    KitchenOrdersUrl: '${process.env['KitchenOrdersUrl']}',
+    SiteGateUrl: ${JSON.stringify(values.SiteGateUrl)},
+    RidersUrl: ${JSON.stringify(values.RidersUrl)},
+    RiderLocationsUrl: ${JSON.stringify(values.RiderLocationsUrl)},
+    RiderJobsUrl: ${JSON.stringify(values.RiderJobsUrl)},
+    KitchenOrdersUrl: ${JSON.stringify(values.KitchenOrdersUrl)},
 };
 `;
 const targetDir = path.join(__dirname, './src/environments');
