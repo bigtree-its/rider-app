@@ -1,0 +1,16 @@
+<div class="site-gate">
+    <form class="site-gate-card" (submit)="submit(); $event.preventDefault()">
+        <p class="site-gate-name">RIDIO</p>
+        <p class="site-gate-tag">RIDER</p>
+        <h1>Enter the site pin</h1>
+        <p class="site-gate-copy">This site is still being built. Enter the 4-digit pin to continue.</p>
+        <input class="site-gate-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4"
+            [value]="pin" (input)="onPin($any($event.target).value)" aria-label="4-digit pin" autofocus>
+        @if (error) {
+        <p class="site-gate-error" role="alert">{{ error }}</p>
+        }
+        <button type="submit" [disabled]="pin.length !== 4 || checking">
+            {{ checking ? 'Checking' : 'Continue' }}
+        </button>
+    </form>
+</div>

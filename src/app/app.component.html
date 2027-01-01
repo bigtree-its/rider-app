@@ -1,0 +1,5 @@
+@if (gateOpen) {
+  <router-outlet></router-outlet>
+} @else {
+  <app-site-gate (granted)="onGateGranted()"></app-site-gate>
+}

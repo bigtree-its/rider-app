@@ -1,0 +1,99 @@
+<header class="top">
+    <a routerLink="/home">Back to jobs</a>
+    <h1>Profile</h1>
+</header>
+
+<main class="profile">
+    @if (loading) {
+    <p class="hint">Loading your profile…</p>
+    } @else if (profile && !editing) {
+    <dl>
+        <div>
+            <dt>Name</dt>
+            <dd>{{ profile.name }}</dd>
+        </div>
+        <div>
+            <dt>Mobile</dt>
+            <dd>{{ profile.mobile }}</dd>
+        </div>
+        <div>
+            <dt>Email</dt>
+            <dd>{{ profile.email || 'Not set' }}</dd>
+        </div>
+        <div>
+            <dt>Address</dt>
+            <dd>{{ addressText() }}</dd>
+        </div>
+        <div>
+            <dt>Vehicle</dt>
+            <dd>{{ profile.vehicle }} · {{ profile.registration }}</dd>
+        </div>
+        @if (profile.licenceLastEight) {
+        <div>
+            <dt>Licence</dt>
+            <dd>Ends {{ profile.licenceLastEight }}</dd>
+        </div>
+        }
+    </dl>
+    @if (saved) {
+    <p class="saved" role="status">{{ saved }}</p>
+    }
+    <div class="footer-actions">
+        <button type="button" (click)="startEdit()">Edit profile</button>
+    </div>
+    } @else if (editing) {
+    <form (submit)="save(); $event.preventDefault()">
+        <label>
+            Name
+            <input name="name" [(ngModel)]="name" autocomplete="name" required>
+        </label>
+        <label>
+            Mobile
+            <input name="mobile" [(ngModel)]="mobile" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <label>
+            Email
+            <input name="email" [(ngModel)]="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+            Address line 1
+            <input name="addressLine1" [(ngModel)]="addressLine1" autocomplete="address-line1" required>
+        </label>
+        <label>
+            Address line 2
+            <input name="addressLine2" [(ngModel)]="addressLine2" autocomplete="address-line2">
+        </label>
+        <label>
+            City
+            <input name="city" [(ngModel)]="city" autocomplete="address-level2" required>
+        </label>
+        <label>
+            Postcode
+            <input name="postcode" [(ngModel)]="postcode" autocomplete="postal-code" required>
+        </label>
+        <fieldset>
+            <legend>Vehicle</legend>
+            <label><input type="radio" name="vehicle" value="bike" [(ngModel)]="vehicle"> Bike</label>
+            <label><input type="radio" name="vehicle" value="scooter" [(ngModel)]="vehicle"> Scooter</label>
+            <label><input type="radio" name="vehicle" value="car" [(ngModel)]="vehicle"> Car</label>
+        </fieldset>
+        <label>
+            Registration
+            <input name="registration" [(ngModel)]="registration" autocomplete="off" required>
+        </label>
+        @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+        }
+        <div class="footer-actions">
+            <div class="actions">
+                <button type="button" class="secondary" (click)="cancelEdit()" [disabled]="saving">Cancel</button>
+                <button type="submit" [disabled]="saving">{{ saving ? 'Saving' : 'Save profile' }}</button>
+            </div>
+        </div>
+    </form>
+    }
+
+    @if (error && !editing) {
+    <p class="error" role="alert">{{ error }}</p>
+    }
+</main>

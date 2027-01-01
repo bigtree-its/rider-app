@@ -1,0 +1,61 @@
+<section class="job-page">
+    <header class="top">
+        <a routerLink="/home">Back to jobs</a>
+        <span class="bold">{{ job?.reference }}</span>
+    </header>
+
+    <div class="map-wrap">
+        @if (mapUrl) {
+        <iframe class="map" [src]="mapUrl" title="Route from your location to pickup and drop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        } @else {
+        <div class="map map-fallback"></div>
+        }
+    </div>
+
+    <main class="sheet">
+        @if (error && !job) {
+        <p class="error">{{ error }}</p>
+        } @else if (job) {
+        <p class="distance">{{ distanceLabel() }}</p>
+        @if (scheduleLabel()) {
+        <p class="schedule">{{ scheduleLabel() }}</p>
+        }
+        <ol class="route" aria-label="Pickup and drop">
+            <li>
+                <span class="dot pickup" aria-hidden="true"></span>
+                <span class="stop">
+                    <span class="kind">Pickup</span>
+                    <span class="place">{{ job.kitchenAddress }}</span>
+                </span>
+            </li>
+            <li>
+                <span class="dot drop" aria-hidden="true"></span>
+                <span class="stop">
+                    <span class="kind">Drop</span>
+                    <span class="place">{{ job.customerAddress }}</span>
+                </span>
+            </li>
+        </ol>
+
+        @if (message) { <p class="ok">{{ message }}</p> }
+        @if (error) { <p class="error">{{ error }}</p> }
+
+        <div class="footer-actions">
+            @if (!accepted) {
+            <button type="button" class="accept" (click)="accept()" [disabled]="accepting">
+                {{ accepting ? 'Accepting' : 'Accept' }}
+            </button>
+            } @else if (readyForPickup) {
+            <button type="button" class="accept" (click)="mark('Out for delivery')">Picked up</button>
+            } @else if (!pickedUp) {
+            <p class="hint">Waiting for the kitchen to mark this order Ready.</p>
+            } @else if (!delivered) {
+            @if (!closeToDrop) {
+            <p class="hint">Move closer to the drop to mark this order delivered.</p>
+            }
+            <button type="button" class="accept" (click)="mark('Delivered')" [disabled]="!closeToDrop">Delivered</button>
+            }
+        </div>
+        }
+    </main>
+</section>

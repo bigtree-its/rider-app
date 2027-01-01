@@ -1,0 +1,34 @@
+<main class="landing">
+    <header class="landing-top">
+        <span class="brand">RIDIO</span>
+        <span class="tag">RIDER</span>
+    </header>
+
+    <section class="hero">
+        <h1>Deliver nearby, on your time.</h1>
+        <p>Go online, collect from local kitchens, and drop off to the customer.</p>
+        @if (signedIn) {
+        <a class="cta" routerLink="/home">Open jobs</a>
+        } @else {
+        <div class="actions">
+            <a class="cta" routerLink="/become-rider">Become Rider</a>
+            <a class="secondary" routerLink="/login">Start riding</a>
+        </div>
+        }
+    </section>
+
+    <ol class="steps">
+        <li>
+            <strong>Go online</strong>
+            <span>Share your location and see ready deliveries.</span>
+        </li>
+        <li>
+            <strong>Pick up</strong>
+            <span>Collect the order from the kitchen.</span>
+        </li>
+        <li>
+            <strong>Drop off</strong>
+            <span>Hand it to the customer and mark it delivered.</span>
+        </li>
+    </ol>
+</main>

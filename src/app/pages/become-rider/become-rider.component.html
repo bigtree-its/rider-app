@@ -1,0 +1,117 @@
+<main class="become">
+    <header class="top">
+        <a class="back" routerLink="/">Back</a>
+        <a class="brand-link" routerLink="/" aria-label="Picklo Rider home">
+            <span class="brand">RIDIO</span>
+            <span class="tag">RIDER</span>
+        </a>
+    </header>
+
+    <h1>Become Rider</h1>
+    <p class="copy">Step {{ step + 1 }} of {{ steps.length }}. {{ steps[step] }}.</p>
+
+    <ol class="progress" aria-label="Signup steps">
+        @for (label of steps; track label; let index = $index) {
+        <li [class.done]="index < step" [class.on]="index === step">{{ label }}</li>
+        }
+    </ol>
+
+    <form (submit)="step === steps.length - 1 ? submit() : next(); $event.preventDefault()">
+        @if (step === 0) {
+        <label>
+            Name
+            <input name="name" [(ngModel)]="name" autocomplete="name" required>
+        </label>
+        <label>
+            Mobile
+            <input name="mobile" [(ngModel)]="mobile" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <label>
+            Email
+            <input name="email" [(ngModel)]="email" type="email" autocomplete="email" required>
+        </label>
+        }
+
+        @if (step === 1) {
+        <label>
+            Address line 1
+            <input name="addressLine1" [(ngModel)]="addressLine1" autocomplete="address-line1" required>
+        </label>
+        <label>
+            Address line 2
+            <input name="addressLine2" [(ngModel)]="addressLine2" autocomplete="address-line2">
+        </label>
+        <label>
+            City
+            <input name="city" [(ngModel)]="city" autocomplete="address-level2" required>
+        </label>
+        <label>
+            Postcode
+            <input name="postcode" [(ngModel)]="postcode" autocomplete="postal-code" required>
+        </label>
+        }
+
+        @if (step === 2) {
+        <fieldset>
+            <legend>Vehicle</legend>
+            <label><input type="radio" name="vehicle" value="bike" [(ngModel)]="vehicle"> Bike</label>
+            <label><input type="radio" name="vehicle" value="scooter" [(ngModel)]="vehicle"> Scooter</label>
+            <label><input type="radio" name="vehicle" value="car" [(ngModel)]="vehicle"> Car</label>
+        </fieldset>
+        <label>
+            Registration
+            <input name="registration" [(ngModel)]="registration" autocomplete="off" required>
+        </label>
+        }
+
+        @if (step === 3) {
+        @if (dvlaVerify) {
+        <p class="hint">
+            Get a DVLA check code, then enter the last 8 characters of your licence and the code.
+            We will check them with DVLA. The code is case sensitive, lasts 21 days, and can be used once.
+        </p>
+        <p class="hint">
+            <a href="https://www.gov.uk/view-driving-licence" target="_blank" rel="noopener noreferrer">Get a DVLA check code</a>
+        </p>
+        }
+        <label>
+            Last 8 characters of licence
+            <input name="licenceLastEight" [(ngModel)]="licenceLastEight" maxlength="8" autocomplete="off" required>
+        </label>
+        @if (dvlaVerify) {
+        <label>
+            DVLA check code
+            <input name="checkCode" [(ngModel)]="checkCode" maxlength="11" autocomplete="off" spellcheck="false" required>
+        </label>
+        }
+        }
+
+        @if (step === 4) {
+        <p class="hint">Choose a 4-digit passcode. You will use it with your mobile number to sign in.</p>
+        <label>
+            Passcode
+            <input name="passcode" [(ngModel)]="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        <label>
+            Confirm passcode
+            <input name="confirmPasscode" [(ngModel)]="confirmPasscode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        }
+
+        @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+        }
+
+        <div class="actions">
+            @if (step > 0) {
+            <button type="button" class="secondary" (click)="back()" [disabled]="saving">Back</button>
+            }
+            @if (step < steps.length - 1) {
+            <button type="submit">Next</button>
+            } @else {
+            <button type="submit" [disabled]="saving">{{ saving ? 'Saving' : 'Become Rider' }}</button>
+            }
+        </div>
+    </form>
+    <p class="switch">Already a rider? <a routerLink="/login">Start riding</a></p>
+</main>

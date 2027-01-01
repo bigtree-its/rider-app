@@ -1,0 +1,75 @@
+<main class="login">
+    <a class="back" routerLink="/">Back</a>
+    <p class="brand">RIDIO</p>
+    <p class="tag">RIDER</p>
+    <h1>{{ heading() }}</h1>
+    <p class="copy">
+        @if (step === 'mobile') {
+        Enter the mobile number you used to become a rider.
+        } @else if (step === 'set') {
+        Choose a 4-digit passcode for {{ mobile }}. Confirm it with the last 8 characters of your licence.
+        } @else if (step === 'reset') {
+        Enter the 6-digit code sent to {{ resetEmail || 'your email' }}, then choose a new passcode.
+        } @else {
+        Enter the 4-digit passcode for {{ mobile }}.
+        }
+    </p>
+    <form (submit)="submit(); $event.preventDefault()">
+        @if (step === 'mobile') {
+        <label>
+            Mobile
+            <input name="mobile" [(ngModel)]="mobile" inputmode="tel" autocomplete="tel" required>
+        </label>
+        } @else if (step === 'set') {
+        @if (needsEmail) {
+        <label>
+            Email
+            <input name="email" [(ngModel)]="email" type="email" autocomplete="email" required>
+        </label>
+        }
+        <label>
+            Last 8 characters of licence
+            <input name="licenceLastEight" [(ngModel)]="licenceLastEight" maxlength="8" autocomplete="off" required>
+        </label>
+        <label>
+            Passcode
+            <input name="passcode" [(ngModel)]="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        <label>
+            Confirm passcode
+            <input name="confirmPasscode" [(ngModel)]="confirmPasscode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        } @else if (step === 'reset') {
+        <label>
+            Code
+            <input name="code" [(ngModel)]="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        </label>
+        <label>
+            New passcode
+            <input name="passcode" [(ngModel)]="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        <label>
+            Confirm passcode
+            <input name="confirmPasscode" [(ngModel)]="confirmPasscode" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required>
+        </label>
+        } @else {
+        <label>
+            Passcode
+            <input name="passcode" [(ngModel)]="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" required>
+        </label>
+        }
+        @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+        }
+        <button type="submit" [disabled]="checking">
+            {{ checking ? 'Checking' : (step === 'mobile' ? 'Continue' : (step === 'set' ? 'Save passcode' : (step === 'reset' ? 'Save new passcode' : 'Sign in'))) }}
+        </button>
+        @if (step === 'passcode') {
+        <button type="button" class="linkish" (click)="forgotPasscode()" [disabled]="checking">Forgot passcode</button>
+        }
+        @if (step !== 'mobile') {
+        <button type="button" class="linkish" (click)="changeMobile()" [disabled]="checking">Use a different number</button>
+        }
+    </form>
+    <p class="switch">New here? <a routerLink="/become-rider">Become Rider</a></p>
+</main>

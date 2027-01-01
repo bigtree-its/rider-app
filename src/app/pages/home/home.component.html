@@ -1,0 +1,70 @@
+<header class="top">
+    <a class="brand-link" routerLink="/" aria-label="Rider home">
+        <span class="brand">RIDIO</span>
+        <span class="tag">RIDER</span>
+    </a>
+    <div class="top-actions">
+        <a routerLink="/profile">Profile</a>
+        <button type="button" class="text-btn" (click)="signOut()">Sign out</button>
+    </div>
+</header>
+
+<main class="home">
+    <section class="status">
+        <div>
+            <h1>{{ rider?.name }}</h1>
+            <p>{{ rider?.vehicle }} · {{ rider?.mobile }}</p>
+        </div>
+        <div class="status-actions">
+            <button type="button" class="refresh" (click)="refreshJobs()" [disabled]="!online || !point || refreshing">
+                {{ refreshing ? 'Refreshing' : 'Refresh' }}
+            </button>
+            <button type="button" class="online" [class.on]="online" (click)="toggleOnline()">
+                {{ online ? 'Online' : 'Offline' }}
+            </button>
+        </div>
+    </section>
+
+    @if (online && point) {
+    <p class="hint">Location {{ point.latitude.toFixed(5) }}, {{ point.longitude.toFixed(5) }}</p>
+    } @else if (online && !locationError) {
+    <p class="hint">Detecting your location…</p>
+    }
+    @if (online && locationError) {
+    <p class="error">{{ locationError }}</p>
+    }
+    @if (online && jobsError) {
+    <p class="error">{{ jobsError }}</p>
+    }
+
+    @if (!online) {
+    <p class="hint">Go online to see delivery jobs.</p>
+    } @else if (!point) {
+    <p class="hint">Nearby jobs appear once your location is found.</p>
+    } @else if (loading && !jobs.length) {
+    <p class="hint">Loading nearby jobs…</p>
+    } @else {
+        @if (!jobs.length) {
+        <p class="hint">No delivery jobs within 5 miles of you.</p>
+        }
+        <ul class="jobs">
+            @for (job of jobs; track job.reference) {
+            <li>
+                <a [routerLink]="['/trip', job.reference]">
+                    <span class="ref">{{ job.reference }}</span>
+                    <strong>{{ job.kitchenName }}</strong>
+                    <span>{{ job.kitchenAddress }}</span>
+                    <span>Drop: {{ job.customerAddress }}</span>
+                    @if (scheduleLabel(job)) {
+                    <span class="schedule">{{ scheduleLabel(job) }}</span>
+                    }
+                    @if (distanceLabel(job)) {
+                    <span class="distance">{{ distanceLabel(job) }}</span>
+                    }
+                    <span class="status-pill">{{ job.status }}</span>
+                </a>
+            </li>
+            }
+        </ul>
+    }
+</main>

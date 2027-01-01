@@ -1,0 +1,93 @@
+.landing {
+    min-height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 20px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.landing-top {
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.brand, .tag, h1, .hero p, .steps {
+    margin: 0;
+}
+
+.brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.hero p {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cta, .secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.cta {
+    background: var(--brand);
+    color: var(--charcoal);
+}
+
+.secondary {
+    background: #fff;
+    color: var(--charcoal);
+    border: 1px solid var(--line);
+}
+
+.steps {
+    margin-top: 40px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.steps li {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    display: grid;
+    gap: 4px;
+}
+
+.steps span {
+    color: var(--muted);
+}

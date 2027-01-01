@@ -1,0 +1,72 @@
+.site-gate {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #fff;
+}
+
+.site-gate-card {
+    width: min(100%, 360px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.site-gate-name {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.site-gate-tag {
+    margin: 6px 0 28px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.site-gate h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+.site-gate-copy {
+    margin: 0 0 20px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.site-gate-pin {
+    width: 160px;
+    height: 56px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 1.6rem;
+    letter-spacing: 0.4em;
+    text-align: center;
+}
+
+.site-gate-error {
+    margin: 0 0 12px;
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.site-gate button {
+    min-width: 160px;
+    height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--charcoal);
+    font-weight: 800;
+}
+
+.site-gate button:disabled {
+    opacity: 0.55;
+}
